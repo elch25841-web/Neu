@@ -76,6 +76,12 @@
         <div class="clicks-list" id="log"></div>
     </div>
 
+    <div class="card" style="text-align: center;">
+        <p style="margin-bottom: 0.5rem;">Smiley</p>
+        <div id="smiley" style="font-size: 6rem; cursor: pointer; user-select: none; transition: transform 0.3s;" onclick="toggleSmiley()">😊</div>
+        <p id="smileyText" style="margin-top: 0.5rem; color: #a5b4fc;">Klick mich!</p>
+    </div>
+
     <div class="card">
         <p style="margin-bottom: 0.5rem;">Echtzeit-Berechnung</p>
         <input type="number" id="numInput" placeholder="Zahl eingeben..."
@@ -123,6 +129,16 @@
             let r = 1n;
             for (let i = 2n; i <= BigInt(n); i++) r *= i;
             return r.toString();
+        }
+
+        const smileys = ['😊', '😄', '😎', '🤩', '😜', '🥳', '😇', '🤗'];
+        let smileyIndex = 0;
+        function toggleSmiley() {
+            smileyIndex = (smileyIndex + 1) % smileys.length;
+            const el = document.getElementById('smiley');
+            el.style.transform = 'scale(1.3) rotate(20deg)';
+            setTimeout(() => { el.style.transform = 'scale(1)'; }, 300);
+            el.textContent = smileys[smileyIndex];
         }
 
         function isPrime(n) {
