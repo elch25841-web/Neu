@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cloud Test Programm</title>
+    <title>GitHub Pages Test</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -17,19 +17,37 @@
             justify-content: center;
             padding: 2rem;
         }
-        h1 { font-size: 2rem; margin-bottom: 1rem; }
+        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .subtitle { color: #a5b4fc; margin-bottom: 2rem; }
         .card {
             background: rgba(255,255,255,0.08);
             border: 1px solid rgba(255,255,255,0.15);
             border-radius: 16px;
             padding: 2rem;
-            max-width: 500px;
+            max-width: 520px;
             width: 100%;
             backdrop-filter: blur(10px);
             margin-bottom: 1.5rem;
         }
-        .status { color: #4ade80; font-weight: bold; font-size: 1.2rem; }
-        .info { margin-top: 1rem; color: #a5b4fc; line-height: 1.6; }
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .dot {
+            width: 12px; height: 12px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .info { margin-top: 1rem; color: #94a3b8; line-height: 1.6; }
+        #time { margin-top: 0.75rem; color: #c4b5fd; }
         button {
             background: #6366f1;
             color: #fff;
@@ -38,98 +56,69 @@
             border-radius: 8px;
             font-size: 1rem;
             cursor: pointer;
-            transition: background 0.2s;
-            margin: 0.5rem;
+            transition: all 0.2s;
+            margin: 0.25rem;
         }
-        button:hover { background: #4f46e5; }
-        #counter { font-size: 3rem; font-weight: bold; margin: 1rem 0; }
-        #time { font-size: 1.1rem; color: #c4b5fd; }
-        .clicks-list {
-            margin-top: 1rem;
-            max-height: 120px;
-            overflow-y: auto;
+        button:hover { background: #4f46e5; transform: scale(1.05); }
+        #counter {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+            transition: color 0.3s;
+        }
+        .positive { color: #4ade80; }
+        .negative { color: #f87171; }
+        .zero { color: #fff; }
+        footer {
+            margin-top: 2rem;
+            color: #64748b;
             font-size: 0.85rem;
-            color: #94a3b8;
         }
     </style>
 </head>
 <body>
-    <h1>Cloud Test Programm</h1>
+    <h1>GitHub Pages Test</h1>
+    <p class="subtitle">Minimale Testseite</p>
 
     <div class="card">
-        <p class="status">Programm läuft!</p>
+        <div class="status"><span class="dot"></span> Seite ist live!</div>
         <p class="info">
-            Dieses Programm wurde in der Cloud mit Claude Code erstellt
-            und wird direkt im Browser ausgeführt.
+            Diese Seite wird über GitHub Pages gehostet.<br>
+            Wenn du das hier siehst, funktioniert alles korrekt.
         </p>
         <p id="time"></p>
     </div>
 
-    <div class="card" style="text-align: center;">
-        <p>Klick-Zähler</p>
-        <div id="counter">0</div>
+    <div class="card" style="text-align:center;">
+        <p>Interaktiver Test — Klick-Zähler</p>
+        <div id="counter" class="zero">0</div>
         <div>
-            <button onclick="increment()">+ 1</button>
-            <button onclick="decrement()">- 1</button>
-            <button onclick="reset()">Reset</button>
+            <button onclick="change(1)">+ 1</button>
+            <button onclick="change(-1)">− 1</button>
+            <button onclick="change(0)">Reset</button>
         </div>
-        <div class="clicks-list" id="log"></div>
     </div>
 
-    <div class="card">
-        <p style="margin-bottom: 0.5rem;">Echtzeit-Berechnung</p>
-        <input type="number" id="numInput" placeholder="Zahl eingeben..."
-            style="width:100%; padding:0.5rem; border-radius:8px; border:1px solid #555; background:#1e1b4b; color:#fff; font-size:1rem;"
-            oninput="calculate()">
-        <div id="calcResult" style="margin-top:0.75rem; color:#a5b4fc; line-height:1.8;"></div>
-    </div>
+    <footer>Erstellt mit Claude Code — <span id="year"></span></footer>
 
     <script>
         let count = 0;
         const counterEl = document.getElementById('counter');
-        const logEl = document.getElementById('log');
 
-        function updateTime() {
+        function change(v) {
+            count = v === 0 ? 0 : count + v;
+            counterEl.textContent = count;
+            counterEl.className = count > 0 ? 'positive' : count < 0 ? 'negative' : 'zero';
+        }
+
+        function tick() {
             document.getElementById('time').textContent =
-                'Aktuelle Zeit: ' + new Date().toLocaleTimeString('de-DE');
+                'Uhrzeit: ' + new Date().toLocaleTimeString('de-DE');
         }
-        setInterval(updateTime, 1000);
-        updateTime();
+        setInterval(tick, 1000);
+        tick();
 
-        function logAction(action) {
-            const entry = document.createElement('div');
-            entry.textContent = `${new Date().toLocaleTimeString('de-DE')} — ${action}`;
-            logEl.prepend(entry);
-        }
-
-        function increment() { count++; counterEl.textContent = count; logAction(`Zähler auf ${count}`); }
-        function decrement() { count--; counterEl.textContent = count; logAction(`Zähler auf ${count}`); }
-        function reset() { count = 0; counterEl.textContent = count; logAction('Zähler zurückgesetzt'); }
-
-        function calculate() {
-            const n = parseFloat(document.getElementById('numInput').value);
-            const res = document.getElementById('calcResult');
-            if (isNaN(n)) { res.innerHTML = ''; return; }
-            res.innerHTML = `
-                Quadrat: <strong>${n * n}</strong><br>
-                Wurzel: <strong>${Math.sqrt(Math.abs(n)).toFixed(4)}</strong><br>
-                Fakultät: <strong>${n >= 0 && n <= 170 && Number.isInteger(n) ? factorial(n) : '—'}</strong><br>
-                Ist Primzahl: <strong>${isPrime(n) ? 'Ja' : 'Nein'}</strong>
-            `;
-        }
-
-        function factorial(n) {
-            if (n <= 1) return 1;
-            let r = 1n;
-            for (let i = 2n; i <= BigInt(n); i++) r *= i;
-            return r.toString();
-        }
-
-        function isPrime(n) {
-            if (n < 2 || !Number.isInteger(n)) return false;
-            for (let i = 2; i * i <= n; i++) if (n % i === 0) return false;
-            return true;
-        }
+        document.getElementById('year').textContent = new Date().getFullYear();
     </script>
 </body>
 </html>
